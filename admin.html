@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — First Date Ăn Gì</title>
+  <meta name="description" content="Bảng điều khiển admin cho ứng dụng First Date Ăn Gì" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%3E%3Ctext y=%2226%22 font-size=%2226%22%3E⚙️%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ================= ADMIN SIDEBAR ================= -->
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-logo">🍲</span>
+      <div>
+        <h1 class="sidebar-title">Admin Panel</h1>
+        <p class="sidebar-subtitle">First Date Ăn Gì</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button type="button" class="nav-item active" id="nav-food" data-tab="food">
+        <span class="nav-icon">🍲</span>
+        <span>Kho Đồ Ăn</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-tracking" data-tab="tracking">
+        <span class="nav-icon">📊</span>
+        <span>Hành Động User</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-users" data-tab="users">
+        <span class="nav-icon">👥</span>
+        <span>Quản Lý User</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-popup" data-tab="popup">
+        <span class="nav-icon">⚙️</span>
+        <span>Cài Đặt Popup</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-uisettings" data-tab="uisettings">
+        <span class="nav-icon">🎨</span>
+        <span>Cài Đặt Giao Diện</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-music" data-tab="music">
+        <span class="nav-icon">🎵</span>
+        <span>Nhạc Kết Quả</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-plan" data-tab="plan">
+        <span class="nav-icon">📅</span>
+        <span>Kế Hoạch</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-logout-btn" id="admin-logout-btn">
+        <span>🚪 Đăng xuất</span>
+      </button>
+      <a href="index.html" class="sidebar-back-btn">
+        <span>← Về trang chính</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="admin-main">
+
+    <!-- HEADER -->
+    <header class="admin-header">
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+      <h2 class="header-title" id="header-title">🍲 Kho Đồ Ăn</h2>
+      <div class="header-right">
+        <span class="user-greeting" id="admin-user-greeting">Xin chào, <strong>admin</strong></span>
+        <span class="admin-badge">Admin</span>
+      </div>
+    </header>
+
+    <!-- TAB 1: KHO ĐỒ ĂN -->
+    <section class="tab-content active" id="tab-food">
+      <!-- Stats Cards -->
+      <div class="stats-grid" id="food-stats-grid">
+        <!-- Populated by admin.js -->
+      </div>
+
+      <!-- Add/Edit Dish Panel -->
+      <div class="panel add-user-panel">
+        <div class="panel-header">
+          <h3 id="dish-form-title">➕ Thêm Món Mới</h3>
+        </div>
+        <form class="user-form" id="dish-form" autocomplete="off">
+          <div class="user-form-grid">
+            <div class="form-group">
+              <label for="dish-name">Tên món <span class="required-star">*</span></label>
+              <input type="text" id="dish-name" placeholder="VD: Cơm tấm sườn bì chả" required />
+            </div>
+            <div class="form-group">
+              <label for="dish-emoji">Emoji</label>
+              <input type="text" id="dish-emoji" placeholder="VD: 🍖" maxlength="4" />
+            </div>
+            <div class="form-group">
+              <label for="dish-category">Danh mục <span class="required-star">*</span></label>
+              <select id="dish-category">
+                <option value="main">🍲 Món chính</option>
+                <option value="drink">☕ Đồ uống</option>
+                <option value="snack">🍟 Ăn vặt</option>
+                <option value="pub">🍻 Món nhậu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dish-category-name">Tên danh mục hiển thị</label>
+              <input type="text" id="dish-category-name" placeholder="VD: Cơm & Xôi" />
+            </div>
+            <div class="form-group">
+              <label for="dish-price">Giá (VNĐ) <span class="required-star">*</span></label>
+              <input type="number" id="dish-price" placeholder="VD: 50000" min="1000" step="1000" required />
+            </div>
+            <div class="form-group">
+              <label for="dish-origin">Xuất xứ</label>
+              <input type="text" id="dish-origin" placeholder="VD: Sài Gòn • Việt Nam" />
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label for="dish-image">Link ảnh</label>
+              <input type="text" id="dish-image" placeholder="https://..." />
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label for="dish-desc">Mô tả</label>
+              <textarea id="dish-desc" rows="2" placeholder="Mô tả hấp dẫn về món ăn..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="dish-veg" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="dish-veg" style="width:auto;" /> 🌱 Món chay
+              </label>
+            </div>
+            <div class="form-group form-btn-group">
+              <button type="submit" class="save-btn add-user-btn" id="dish-submit-btn">
+                <span>➕ Thêm Món</span>
+              </button>
+              <button type="button" class="reset-settings-btn" id="dish-cancel-edit-btn" style="display:none;">
+                ✖️ Hủy sửa
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Danh sách món ăn</h3>
+          <div class="search-wrap">
+            <span>🔍</span>
+            <input type="text" id="food-search" placeholder="Tìm tên món, xuất xứ..." />
+          </div>
+        </div>
+        <div class="filter-chips" id="food-filter-chips">
+          <button type="button" class="chip active" data-cat="all">Tất cả</button>
+          <button type="button" class="chip" data-cat="main">🍲 Món chính</button>
+          <button type="button" class="chip" data-cat="drink">☕ Đồ uống</button>
+          <button type="button" class="chip" data-cat="snack">🍟 Ăn vặt</button>
+          <button type="button" class="chip" data-cat="pub">🍻 Món nhậu</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="food-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Emoji</th>
+                <th>Tên món</th>
+                <th>Danh mục</th>
+                <th>Giá</th>
+                <th>Xuất xứ</th>
+                <th>Chay</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="food-table-body">
+              <!-- Populated by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HÀNH ĐỘNG USER -->
+    <section class="tab-content" id="tab-tracking">
+      <!-- Stats Cards -->
+      <div class="stats-grid" id="tracking-stats-grid">
+        <!-- Populated by admin.js -->
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Log hành động người dùng</h3>
+          <div class="panel-actions">
+            <button type="button" class="action-btn refresh-btn" id="tracking-refresh-btn">🔄 Làm mới</button>
+            <button type="button" class="action-btn danger-btn" id="tracking-clear-btn">🗑️ Xóa tất cả log</button>
+          </div>
+        </div>
+
+        <!-- Action type legend -->
+        <div class="action-legend" id="action-legend">
+          <!-- Populated by admin.js -->
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="tracking-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Thời gian</th>
+                <th>Hành động</th>
+                <th>Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="tracking-table-body">
+              <!-- Populated by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUẢN LÝ USER -->
+    <section class="tab-content" id="tab-users">
+      <!-- Stats Cards -->
+      <div class="stats-grid" id="users-stats-grid">
+        <!-- Populated by admin.js -->
+      </div>
+
+      <!-- Add User Panel -->
+      <div class="panel add-user-panel">
+        <div class="panel-header">
+          <h3>➕ Thêm Tài Khoản Mới</h3>
+        </div>
+        <form class="user-form" id="add-user-form" autocomplete="off">
+          <div class="user-form-grid">
+            <div class="form-group">
+              <label for="new-username">Tên đăng nhập <span class="required-star">*</span></label>
+              <input type="text" id="new-username" placeholder="VD: nhanvien1" required />
+            </div>
+            <div class="form-group">
+              <label for="new-password">Mật khẩu <span class="required-star">*</span></label>
+              <div class="input-with-action">
+                <input type="password" id="new-password" placeholder="Ít nhất 6 ký tự" minlength="6" required />
+                <button type="button" class="btn-toggle-eye" id="toggle-new-pwd-btn" title="Hiện/ẩn mật khẩu">👁️</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="new-role">Vai trò</label>
+              <select id="new-role">
+                <option value="user">👤 Người dùng (User)</option>
+                <option value="admin">🛡️ Quản trị viên (Admin)</option>
+              </select>
+            </div>
+            <div class="form-group form-btn-group">
+              <button type="submit" class="save-btn add-user-btn" id="add-user-submit-btn">
+                <span>➕ Thêm User</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- User List Panel -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>👥 Danh sách tài khoản người dùng</h3>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="save-btn" id="btn-bulk-change-pwd" title="Đổi mật khẩu cho tất cả tài khoản cùng lúc">
+              🔑 Đổi mật khẩu tất cả
+            </button>
+            <div class="search-wrap">
+              <span>🔍</span>
+              <input type="text" id="users-search" placeholder="Tìm theo tên đăng nhập, vai trò..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="users-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Tài khoản</th>
+                <th>Mật khẩu</th>
+                <th>Vai trò</th>
+                <th>Ngày tạo</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+              <!-- Populated by admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CÀI ĐẶT POPUP -->
+    <section class="tab-content" id="tab-popup">
+      <div class="popup-settings-grid">
+
+        <!-- Left: Settings Form -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>⚙️ Nội dung Consent Popup</h3>
+          </div>
+          <p class="panel-desc">Cài đặt nội dung popup hiện ra khi user đăng nhập. User phải chọn "Có" để vào trang.</p>
+
+          <form class="settings-form" id="popup-settings-form">
+            <div class="form-group">
+              <label for="popup-title">Tiêu đề popup</label>
+              <input type="text" id="popup-title" placeholder="VD: Chào mừng bạn đến!" />
+            </div>
+
+            <div class="form-group">
+              <label for="popup-message">Nội dung chính</label>
+              <textarea id="popup-message" rows="3" placeholder="VD: Bạn có muốn khám phá thực đơn hôm nay không?"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="popup-yes-text">Text nút "Có"</label>
+                <input type="text" id="popup-yes-text" placeholder="Có" />
+              </div>
+              <div class="form-group">
+                <label for="popup-no-text">Text nút "Không"</label>
+                <input type="text" id="popup-no-text" placeholder="Không" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Câu hỏi khi user chọn "Không" <span class="label-hint">(mỗi dòng = 1 câu hỏi, hiện theo thứ tự lần bấm)</span></label>
+              <textarea id="popup-no-questions" rows="5" placeholder="Dòng 1: Câu hỏi cho lần bấm Không thứ 1&#10;Dòng 2: Câu hỏi cho lần bấm Không thứ 2&#10;Dòng 3: Câu hỏi cho lần bấm Không thứ 3&#10;Dòng 4: Câu hỏi cho lần bấm Không thứ 4"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="save-btn">💾 Lưu cài đặt</button>
+              <button type="button" class="reset-settings-btn" id="reset-popup-settings">🔄 Khôi phục mặc định</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Live Preview -->
+        <div class="panel preview-panel">
+          <div class="panel-header">
+            <h3>👁️ Xem trước Popup</h3>
+          </div>
+          <div class="preview-container" id="popup-preview">
+            <div class="preview-popup">
+              <div class="preview-icon">🍲</div>
+              <h3 class="preview-title" id="preview-title">Tiêu đề popup</h3>
+              <p class="preview-message" id="preview-message">Nội dung popup sẽ hiện ở đây...</p>
+              <div class="preview-extra" id="preview-extra" style="display:none;">
+                <p class="preview-question" id="preview-question">Câu hỏi khi chọn "Không"</p>
+              </div>
+              <div class="preview-btn-row">
+                <button type="button" class="preview-btn preview-btn-yes" id="preview-btn-yes">Có</button>
+                <button type="button" class="preview-btn preview-btn-no" id="preview-btn-no">Không</button>
+              </div>
+            </div>
+          </div>
+          <p class="preview-demo-hint">💡 Bấm thử "Có"/"Không" để xem popup phản ứng giống hệt trang thật</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 5: CÀI ĐẶT GIAO DIỆN -->
+    <section class="tab-content" id="tab-uisettings">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>🎨 Nội dung thương hiệu & nhãn hiển thị</h3>
+        </div>
+        <p class="panel-desc">Tùy chỉnh tên thương hiệu, badge chế độ và nhãn bộ đếm hiển thị trên trang chính.</p>
+
+        <form class="settings-form" id="uisettings-form">
+          <div class="form-group">
+            <label for="ui-brand-location">Dòng vị trí dưới logo (dùng chung cho cả 2 chế độ)</label>
+            <input type="text" id="ui-brand-location" placeholder="VD: 💘 Nơi Duyên Số Bắt Đầu Từ Bữa Ăn" />
+          </div>
+
+          <div class="form-group">
+            <label for="ui-otp-code">Mã OTP 4 số hiển thị sau khi đăng nhập</label>
+            <input type="text" id="ui-otp-code" inputmode="numeric" maxlength="4" placeholder="VD: 1234" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ui-otp-title">Tiêu đề màn nhập OTP</label>
+              <input type="text" id="ui-otp-title" placeholder="VD: Mã sản xuất của em" />
+            </div>
+            <div class="form-group">
+              <label for="ui-otp-subtitle">Dòng phụ dưới tiêu đề OTP (để trống = không hiện)</label>
+              <input type="text" id="ui-otp-subtitle" placeholder="Để trống nếu không cần" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ui-ket-title">Tên thương hiệu — Vòng Quay Se Duyên</label>
+              <input type="text" id="ui-ket-title" placeholder="VD: FIRST DATE ĂN GÌ 💕" />
+            </div>
+            <div class="form-group">
+              <label for="ui-que-title">Tên thương hiệu — Quẻ duyên tình yêu</label>
+              <input type="text" id="ui-que-title" placeholder="VD: QUẺ DUYÊN TÌNH YÊU" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ui-ket-badge">Badge chế độ — Vòng Quay Se Duyên</label>
+              <input type="text" id="ui-ket-badge" placeholder="VD: YÊU LÀ CHIỀU · CHỌN MÓN TRONG 3 GIÂY" />
+            </div>
+            <div class="form-group">
+              <label for="ui-que-badge">Badge chế độ — Quẻ duyên tình yêu</label>
+              <input type="text" id="ui-que-badge" placeholder="VD: QUẺ DUYÊN · LẮNG NGHE TIẾNG LÒNG" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ui-footer-text">Nội dung chân trang (Footer)</label>
+            <textarea id="ui-footer-text" rows="2" placeholder="VD: © 2026 First Date Ăn Gì — Chúc bạn có một bữa trưa ngon miệng!"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="save-btn">💾 Lưu cài đặt</button>
+            <button type="button" class="reset-settings-btn" id="reset-uisettings">🔄 Khôi phục mặc định</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 6: KẾ HOẠCH -->
+    <section class="tab-content" id="tab-music">
+      <div class="panel">
+        <div class="panel-header"><h3>🎵 Nhạc khi ra kết quả</h3></div>
+        <p class="panel-desc">Dùng chung cho cả gieo quẻ và vòng quay: mỗi lần ra kết quả, hệ thống phát ngẫu nhiên 1 bài trong danh sách này (không lặp lại bài vừa phát). Bấm <strong>⭐ Đặt ưu tiên</strong> để chọn 1 bài luôn phát ở lần quay / gieo quẻ <strong>đầu tiên sau khi đăng nhập</strong>. Chỉ nhận file MP3, tối đa 25MB/bài.</p>
+        <div class="form-group">
+          <input type="file" id="music-all-file" accept=".mp3,audio/mpeg" multiple />
+        </div>
+        <div class="music-list" id="music-all-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><h3>🌙 Nhạc nền</h3></div>
+        <p class="panel-desc">Nhạc nhẹ phát liên tục khi người dùng ở trang chính. Mỗi lần bấm quay hoặc gieo quẻ, nhạc nền tự tắt dần để phát nhạc kết quả, đóng kết quả thì phát tiếp. Nhiều bài thì phát lần lượt ngẫu nhiên. Nhập <strong>Phát từ … đến … giây</strong> để chỉ phát một đoạn của mỗi bài (để trống = cả bài).</p>
+        <div class="bgm-controls">
+          <label class="bgm-toggle"><input type="checkbox" id="bgm-enabled" /> <span>Bật nhạc nền</span></label>
+          <label class="bgm-volume">Âm lượng <input type="range" id="bgm-volume" min="5" max="100" step="5" /> <span id="bgm-volume-text"></span></label>
+        </div>
+        <div class="form-group">
+          <input type="file" id="music-bg-file" accept=".mp3,audio/mpeg" multiple />
+        </div>
+        <div class="music-list" id="music-bg-list"></div>
+      </div>
+    </section>
+
+    <section class="tab-content" id="tab-plan">
+      <!-- Stats Cards -->
+      <div class="stats-grid" id="plan-stats-grid">
+        <!-- Populated by admin.js -->
+      </div>
+
+      <div class="popup-settings-grid">
+        <!-- Cafe list -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>☕ Danh sách quán Cà Phê gợi ý</h3>
+          </div>
+          <p class="panel-desc">Hiện cho người dùng chọn nhanh khi họ chọn "Cà phê" trong Kế hoạch.</p>
+          <form class="user-form" id="add-cafe-form" autocomplete="off">
+            <div class="user-form-grid">
+              <div class="form-group">
+                <label for="new-cafe-name">Tên quán <span class="required-star">*</span></label>
+                <input type="text" id="new-cafe-name" placeholder="VD: The Coffee House" required />
+              </div>
+              <div class="form-group">
+                <label for="new-cafe-note">Ghi chú (địa chỉ, mô tả...)</label>
+                <input type="text" id="new-cafe-note" placeholder="VD: 12 Nguyễn Huệ, Q.1" />
+              </div>
+              <div class="form-group form-btn-group">
+                <button type="submit" class="save-btn add-user-btn">
+                  <span>➕ Thêm quán</span>
+                </button>
+              </div>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table class="data-table" id="cafe-table">
+              <thead>
+                <tr><th>#</th><th>Tên quán</th><th>Ghi chú</th><th>Thao tác</th></tr>
+              </thead>
+              <tbody id="cafe-table-body"><!-- Populated by admin.js --></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Movie list -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3>🎬 Danh sách Phim gợi ý</h3>
+          </div>
+          <p class="panel-desc">Hiện cho người dùng chọn nhanh khi họ chọn "Xem phim" trong Kế hoạch.</p>
+          <form class="user-form" id="add-movie-form" autocomplete="off">
+            <div class="user-form-grid">
+              <div class="form-group">
+                <label for="new-movie-name">Tên phim <span class="required-star">*</span></label>
+                <input type="text" id="new-movie-name" placeholder="VD: Mai" required />
+              </div>
+              <div class="form-group">
+                <label for="new-movie-note">Ghi chú (rạp, suất chiếu...)</label>
+                <input type="text" id="new-movie-note" placeholder="VD: CGV Vincom, suất 13h30" />
+              </div>
+              <div class="form-group form-btn-group">
+                <button type="submit" class="save-btn add-user-btn">
+                  <span>➕ Thêm phim</span>
+                </button>
+              </div>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table class="data-table" id="movie-table">
+              <thead>
+                <tr><th>#</th><th>Tên phim</th><th>Ghi chú</th><th>Thao tác</th></tr>
+              </thead>
+              <tbody id="movie-table-body"><!-- Populated by admin.js --></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thank you popup settings -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>🎉 Popup cảm ơn sau khi chốt kế hoạch</h3>
+        </div>
+        <p class="panel-desc">Nội dung hiện ra sau khi người dùng bấm "Chốt kế hoạch".</p>
+        <form class="settings-form" id="plan-thankyou-form">
+          <div class="form-group">
+            <label for="plan-thankyou-title-input">Tiêu đề</label>
+            <input type="text" id="plan-thankyou-title-input" placeholder="VD: Cảm ơn bạn!" />
+          </div>
+          <div class="form-group">
+            <label for="plan-thankyou-message-input">Nội dung</label>
+            <textarea id="plan-thankyou-message-input" rows="3" placeholder="VD: Kế hoạch của bạn đã được ghi nhận..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="save-btn">💾 Lưu cài đặt</button>
+            <button type="button" class="reset-settings-btn" id="reset-plan-thankyou">🔄 Khôi phục mặc định</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Submitted plans -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>📋 Kế hoạch người dùng đã chốt</h3>
+          <div class="panel-actions">
+            <button type="button" class="action-btn refresh-btn" id="plan-refresh-btn">🔄 Làm mới</button>
+            <button type="button" class="action-btn danger-btn" id="plan-clear-btn">🗑️ Xóa tất cả</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="plan-table">
+            <thead>
+              <tr><th>#</th><th>Thời gian</th><th>Món</th><th>Ngày hẹn</th><th>Hoạt động tiếp theo</th><th>Ghi chú</th><th>User</th></tr>
+            </thead>
+            <tbody id="plan-table-body"><!-- Populated by admin.js --></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="admin-toast" id="admin-toast"></div>
+
+  </main>
+
+  <script src="config.js"></script>
+  <script src="hydrate.js"></script>
+  <script src="data/dishes.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
